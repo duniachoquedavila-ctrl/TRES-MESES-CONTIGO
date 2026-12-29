@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tres meses contigo ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#fff3f6;
+ color:#704b5b;
+ font-family:'Quicksand',sans-serif;
+ text-align:center;
+}
+header{
+ min-height:90vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ padding:30px 20px;
+ background:linear-gradient(145deg,#ffe0eb,#f8e9ff,#e4f3ff);
+}
+.heart{font-size:55px;animation:float 2s infinite}
+h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(38px,9vw,58px);
+ color:#bd6689;
+ margin:18px 0;
+}
+h2{font-family:'Playfair Display',serif;color:#bd6689}
+p{line-height:1.8}
+button{
+ border:0;border-radius:25px;
+ background:#d987a7;color:white;
+ padding:13px 23px;
+ font-size:15px;font-weight:bold;
+ font-family:inherit;
+ cursor:pointer;
+ margin:8px;
+}
+button:active{transform:scale(.96)}
+section{padding:55px 20px;max-width:750px;margin:auto}
+.card{
+ background:white;border-radius:22px;
+ padding:25px;margin:18px auto;
+ box-shadow:0 5px 18px #dcaabd33;
+}
+.hidden{display:none}
+.envelope{
+ font-size:75px;cursor:pointer;
+ transition:.3s;
+}
+.envelope:hover{transform:scale(1.1)}
+.note{
+ background:#fff8fb;
+ border:2px dashed #e7a9c0;
+ border-radius:18px;
+ padding:22px;
+ margin-top:20px;
+}
+.chest{font-size:85px;cursor:pointer}
+.treasure{
+ background:#fff7fa;
+ border:1px solid #f0c4d4;
+ border-radius:15px;
+ padding:15px;
+ margin:12px 0;
+}
+.photo{
+ background:#fff0f5;
+ border:2px dashed #e6adc2;
+ border-radius:15px;
+ padding:25px;
+ margin:12px;
+}
+footer{padding:35px;background:#f9dfeb;color:#a66a84}
+@keyframes float{
+ 50%{transform:translateY(-12px)}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="heart">♡</div>
+ <p>UNA PEQUEÑA SORPRESA PARA TI</p>
+ <h1>Tres meses<br>contigo</h1>
+ <p>Para Leo, con mucho cariño.</p>
+ <button onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">
+ Comenzar nuestra aventura ♡
+ </button>
+ <p>29 · 12 · 2026</p>
+</header>
+
+<section id="inicio">
+ <h2>¡Hola, Leo! ♡</h2>
+ <div class="card">
+  <p>He preparado un pequeño rincón digital para celebrar estos tres meses juntos.</p>
+  <p>Hay algunas sorpresas esperándote. ¿Te animas a descubrirlas?</p>
+  <div style="font-size:35px">🌷 🧸 ✨</div>
+ </div>
+</section>
+
+<section>
+ <h2>Una carta para ti</h2>
+ <p>Pulsa el sobre para descubrir tu mensaje.</p>
+ <div class="card">
+  <div class="envelope" onclick="toggle('carta')">💌</div>
+  <div id="carta" class="note hidden">
+   <h3>Para mi querido Leo:</h3>
+   <p>Gracias por estos tres meses compartiendo momentos, conversaciones, risas y cariño.</p>
+   <p>Gracias por tu paciencia, por tu forma de tratarme y por todas esas cualidades que admiro de ti.</p>
+   <p>Me encanta pasar tiempo contigo y seguir descubriendo nuevas cosas a tu lado.</p>
+   <p>Espero que nos queden muchísimos momentos bonitos por compartir.</p>
+   <h3>Con mucho cariño, Dunia ♡</h3>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Nuestros recuerdos 📸</h2>
+ <p>Un pequeño espacio para guardar momentos especiales.</p>
+ <div class="photo">🌸<br>Recuerdo especial 1<br><small>Aquí irá nuestra fotografía</small></div>
+ <div class="photo">🌷<br>Recuerdo especial 2<br><small>Aquí irá nuestra fotografía</small></div>
+ <div class="photo">💗<br>Recuerdo especial 3<br><small>Aquí irá nuestra fotografía</small></div>
+</section>
+
+<section>
+ <h2>El cofre de los tesoros</h2>
+ <p>Hay pequeños regalos escondidos aquí dentro...</p>
+ <div class="card">
+  <div class="chest" onclick="toggle('regalos')">🎁</div>
+  <p>Pulsa el cofre para descubrirlos.</p>
+  <div id="regalos" class="hidden">
+   <div class="treasure">
+    <button onclick="reveal('r1')">💗 Una razón para admirarte</button>
+    <p id="r1" class="hidden">Admiro tu inteligencia, tu educación y tu manera de participar y aportar cosas interesantes.</p>
+   </div>
+   <div class="treasure">
+    <button onclick="reveal('r2')">🌷 Una razón para sonreír</button>
+    <p id="r2" class="hidden">Porque incluso los momentos sencillos contigo pueden convertirse en recuerdos bonitos.</p>
+   </div>
+   <div class="treasure">
+    <button onclick="reveal('r3')">⭐ Un vale especial</button>
+    <p id="r3" class="hidden">Vale por una salida juntos, muchas conversaciones y un nuevo recuerdo.</p>
+   </div>
+   <div class="treasure">
+    <button onclick="reveal('r4')">🧸 Un mensaje secreto</button>
+    <p id="r4" class="hidden">Me alegra mucho que nuestras vidas se hayan encontrado.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2>Nuestro pequeño arcade 🎮</h2>
+ <div class="card">
+  <p>¿Recuerdas dónde nos conocimos?</p>
+  <button onclick="answer(false)">En un restaurante</button>
+  <button onclick="answer(true)">En la ESFM</button>
+  <button onclick="answer(false)">En un viaje</button>
+  <p id="respuesta"></p>
+ </div>
+</section>
+
+<section>
+ <h2>Una cápsula del futuro ✨</h2>
+ <div class="card">
+  <div style="font-size:60px">🕰️</div>
+  <p>Un mensaje para nuestro futuro:</p>
+  <button onclick="toggle('futuro')">Abrir cápsula</button>
+  <div id="futuro" class="note hidden">
+   <p>Ojalá podamos seguir aprendiendo, creciendo y compartiendo nuevas experiencias.</p>
+   <p>Que dentro de un tiempo podamos mirar atrás y recordar con cariño todo lo que hemos vivido.</p>
+   <h3>Por muchos recuerdos más ♡</h3>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div style="font-size:35px">♡ ♡ ♡</div>
+ <h2>Gracias por estos tres meses</h2>
+ <p>Un pequeño mundo hecho con cariño.</p>
+ <p>Dunia & Leo · 2026</p>
+</footer>
+
+<script>
+function toggle(id){
+ document.getElementById(id).classList.toggle('hidden');
+}
+function reveal(id){
+ document.getElementById(id).classList.toggle('hidden');
+}
+function answer(correct){
+ document.getElementById('respuesta').textContent =
+ correct ? '¡Muy bien! Allí comenzó nuestra historia. ♡' :
+ '¡Inténtalo otra vez! Pista: es nuestra escuela. 🌷';
+}
+</script>
+</body>
+</html>
